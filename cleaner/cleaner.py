@@ -1,8 +1,38 @@
 from datetime import datetime
 import hashlib
+import json
 from typing import IO
 import csv
 from io import StringIO
+
+def clean_orders(f: IO[bytes]) -> bytes:
+
+    f.seek(0)
+    raw = f.read().decode("utf-8")
+    data = json.loads(raw)
+
+    for item in data:
+
+        # existing_order = rows_id_to_check.get(item["order_id"])
+        # if existing_order and existing_order > item["order_ts"]:
+        #     continue
+        # else:
+        #     rows_id_to_check[item["order_id"]] = item["order_ts"]
+        
+        if not item["order_id"] or not item["order_ts"]:
+            continue
+
+        if item["quantity"] < 0:
+            item["quantity"] = 0
+
+        if item["unit_price"] < 0:
+            item["unit_price"] = 0
+
+        item["total_amount"] = item["quantity"] * item["unit_price"]
+        
+    cleaned = json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")
+    return cleaned
+
 
 def clean_customers(f: IO[bytes]) -> bytes:
 

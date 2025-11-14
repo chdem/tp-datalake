@@ -2,7 +2,7 @@ from io import BytesIO
 import time
 
 from minio import Minio
-from cleaner import clean_customers
+import cleaner as cl
 from connector import ClientMinio
 
 BRONZE_BUCKET = "bronze"
@@ -12,14 +12,14 @@ def parse_data_from_bronze():
 
     client = ClientMinio.client()
 
-    last_customer = ""
+    last_customer = "" #pas ouf
     last_clicks = ""
     last_orders = ""
     
     while True:
-        last_customer = map_to_silver(client, "customers/", last_customer, clean_customers)
+        #last_customer = map_to_silver(client, "customers/", last_customer, cl.clean_customers)
         # last_clicks = map_to_silver(client, "clicks/", last_clicks, lambda x :x)
-        # last_orders = map_to_silver(client, "orders/", last_orders, lambda x :x)
+        last_orders = map_to_silver(client, "orders/", last_orders, cl.clean_orders)
 
 
 def map_to_silver(client: Minio, prefix, last_element, function):
@@ -41,7 +41,6 @@ def map_to_silver(client: Minio, prefix, last_element, function):
                     )
             
             print(f"Upload {f.object_name}: {len(cleaned_object)} bytes")
-
 
             client.put_object(
                 SILVER_BUCKET, 
