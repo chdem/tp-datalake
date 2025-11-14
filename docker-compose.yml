@@ -42,7 +42,21 @@ services:
     restart: always
     networks:
       - tp_minio
-
+  
+  aggregator:
+    build: 
+      context: .
+      dockerfile: aggregator/Dockerfile
+    container_name: aggregator
+    depends_on:
+      - minio
+      - generator
+      - cleaner
+    env_file:
+      - .env
+    restart: always
+    networks:
+      - tp_minio
 
 networks:
   tp_minio:
