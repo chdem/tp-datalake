@@ -17,7 +17,7 @@ def parse_data_from_bronze():
     last_orders = ""
     
     while True:
-        #last_customer = map_to_silver(client, "customers/", last_customer, cl.clean_customers)
+        last_customer = map_to_silver(client, "customers/", last_customer, cl.clean_customers)
         # last_clicks = map_to_silver(client, "clicks/", last_clicks, lambda x :x)
         last_orders = map_to_silver(client, "orders/", last_orders, cl.clean_orders)
 

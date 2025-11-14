@@ -24,9 +24,8 @@ def calculate_average_order_amount():
     total_sum = 0
 
     for f in files:
-        bytes = BytesIO(client.get_object(SILVER_BUCKET, f.object_name).read())
-        bytes.seek(0)
-        raw = bytes.read().decode("utf-8")
+
+        raw = client.get_object(SILVER_BUCKET, f.object_name).read().decode("utf-8")
         data = json.loads(raw)
 
         file_sum = 0
@@ -36,8 +35,9 @@ def calculate_average_order_amount():
 
         total_sum += file_sum
     
-    average = round(total_sum / len(files), 2)
-    save_average_amount(average, len(files))
+    if files:
+        average = round(total_sum / len(files), 2)
+        save_average_amount(average, len(files))
 
 def save_average_amount(amount: float, nb_commandes: int):
     
