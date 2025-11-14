@@ -1,0 +1,51 @@
+services:
+
+  minio:
+    build:
+      context: .
+      dockerfile: minio/Dockerfile
+    container_name: minio_tp
+    env_file:
+      - .env
+    ports:
+      - 9000:9000
+      - 9001:9001
+    networks:
+      - tp_minio
+    volumes:
+      - minio_data:/data
+
+
+  generator:
+    build: 
+      context: .
+      dockerfile: generator/Dockerfile
+    container_name: generator
+    depends_on:
+      - minio
+    env_file:
+      - .env
+    restart: always
+    networks:
+      - tp_minio
+  
+  cleaner:
+    build: 
+      context: .
+      dockerfile: cleaner/Dockerfile
+    container_name: cleaner
+    depends_on:
+      - minio
+      - generator
+    env_file:
+      - .env
+    restart: always
+    networks:
+      - tp_minio
+
+
+networks:
+  tp_minio:
+
+volumes:
+  minio_data:
