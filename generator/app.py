@@ -23,7 +23,7 @@ def rand_pct(p): return random.random() < p
 def gen_customers(n=50):
     rows = []
     for i in range(n):
-        cid = random.randint(1, 10000)
+        cid = random.randint(1, 1000)
         first = fake.first_name()
         last = fake.last_name()
         email = f"{first.lower()}.{last.lower()}@{fake.free_email_domain()}"
@@ -41,7 +41,7 @@ def gen_orders(n=100):
     now = datetime.datetime.utcnow()
     for i in range(n):
         order_id = random.randint(100000, 999999)
-        customer_id = random.randint(1, 10000)
+        customer_id = random.randint(1, 1000)
         pid, name, cat, price = random.choice(PRODUCTS)
         qty = random.randint(1, 5)
         unit_price = price

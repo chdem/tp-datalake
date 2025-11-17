@@ -1,4 +1,4 @@
-from looper import parse_data_from_bronze
+from parser import parse_data_from_bronze
 
 def main():
     parse_data_from_bronze()
